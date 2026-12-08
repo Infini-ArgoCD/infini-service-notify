@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: infini-service-notify
+spec:
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        env: prod
+    spec:
+      containers:
+        - name: infini-service-notify
+          env:
+            - name: APP_ENV
+              value: prod
+            - name: APP_KMS_KEY_ID
+              value: "infini-prod-app-root"
+          resources:
+            requests:
+              cpu: 200m
+              memory: 30Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
