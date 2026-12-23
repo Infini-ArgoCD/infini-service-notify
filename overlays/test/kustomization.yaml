@@ -26,4 +26,4 @@ labels:
 images:
   - name: 400534945462.dkr.ecr.ap-east-1.amazonaws.com/infini-service-notify
     newName: 400534945462.dkr.ecr.ap-east-1.amazonaws.com/infini-service-notify-test
-    newTag: test-v0.1.0-1
+    newTag: test-v0.1.0-3
