@@ -12,6 +12,8 @@ spec:
       containers:
         - name: infini-service-notify
           env:
+            - name: CERT_ISSUER
+              value: infini-staging-ca
             - name: APP_ENV
               value: test
             - name: APP_KMS_KEY_ID
@@ -34,3 +36,10 @@ spec:
             limits:
               cpu: 200m
               memory: 200Mi
+      volumes:
+        - name: app-certs
+          secret:
+            secretName: infini-service-notify-client-tls
+            items:
+              - key: ca.crt
+                path: ca.crt

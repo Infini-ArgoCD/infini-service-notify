@@ -5,6 +5,7 @@ resources:
   - deployment.yaml
   - service.yaml
   - serviceaccount.yaml
+  - rbac-certificate-request.yaml
 
 namespace: infini-service-notify
 

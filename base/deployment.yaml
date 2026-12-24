@@ -16,8 +16,8 @@ spec:
       app.kubernetes.io/name: infini-service-notify
   strategy:
     rollingUpdate:
-      maxSurge: 25%
-      maxUnavailable: 25%
+      maxSurge: 1
+      maxUnavailable: 0
     type: RollingUpdate
   template:
     metadata:
@@ -28,38 +28,28 @@ spec:
     spec:
       serviceAccountName: infini-service-notify
       terminationGracePeriodSeconds: 30
-      volumes:
-        - name: app-certs
-          secret:
-            secretName: infini-service-notify-client-tls
-            items:
-              - key: tls.crt
-                path: app.crt
-              - key: tls.key
-                path: app.key
-              - key: ca.crt
-                path: ca.crt
-            defaultMode: 420
       containers:
         - name: infini-service-notify
           image: 400534945462.dkr.ecr.ap-east-1.amazonaws.com/infini-service-notify:latest
           imagePullPolicy: IfNotPresent
-          ports:
-            - name: http
-              containerPort: 8080
-              protocol: TCP
           env:
-            - name: APP_ENV
-              value: "test"
-            - name: APP_ALLOW_INSECURE
-              value: "true"
+            - name: APP_NAME
+              value: infini-service-notify
             - name: APP_POD_IP
               valueFrom:
                 fieldRef:
                   apiVersion: v1
                   fieldPath: status.podIP
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
             - name: APP_NACOS_SERVER
-              value: "nacos.devops.svc.cluster.local:8848"
+              value: nacos.devops.svc.cluster.local:8848
             - name: APP_NACOS_USER
               valueFrom:
                 secretKeyRef:
@@ -86,7 +76,9 @@ spec:
             periodSeconds: 10
             successThreshold: 1
             timeoutSeconds: 1
-          resources: {}
+          resources:
+            requests:
+              cpu: 20m
           volumeMounts:
             - name: app-certs
               readOnly: true
