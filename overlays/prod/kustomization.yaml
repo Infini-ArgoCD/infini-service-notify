@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
   - ../../base
+  - servicemonitor.yaml
 
 patches:
   - path: nacos-auth-patch.yaml
