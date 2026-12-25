@@ -25,5 +25,5 @@ labels:
 
 images:
   - name: 400534945462.dkr.ecr.ap-east-1.amazonaws.com/infini-service-notify
-    newName: 400534945462.dkr.ecr.ap-east-1.amazonaws.com/infini-service-notify-prod
+    newName: 400534945462.dkr.ecr.ap-east-1.amazonaws.com/prod/infini-service-notify
     newTag: prod-v0.1.0-1
